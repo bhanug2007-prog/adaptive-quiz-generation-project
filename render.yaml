@@ -10,9 +10,7 @@ services:
     healthCheckPath: /
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: adaptiveiq-demo-db
-          property: connectionString
+        sync: false
       - key: ENVIRONMENT
         value: production
       - key: SECRET_KEY
@@ -30,9 +28,4 @@ services:
       - key: MODEL_QUANTIZATION
         value: BF16
 
-databases:
-  - name: adaptiveiq-demo-db
-    plan: free
-    region: singapore
-    databaseName: adaptiveiq
-    ipAllowList: []
+
