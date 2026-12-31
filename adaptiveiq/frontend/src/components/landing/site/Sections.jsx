@@ -31,7 +31,7 @@ export function Hero() {
           <p className="s-eyebrow" data-reveal>Learn smarter</p>
           <h1 id="hero-title" data-reveal style={{ '--d': 1 }}>Turn your syllabus into a smarter way to learn.</h1>
           <p className="s-hero__lead" data-reveal style={{ '--d': 2 }}>
-            Generate quizzes, track topic mastery, and focus on what you need to improve.
+            Create quizzes from course topics, then see what students understand and what they can practise next.
           </p>
           <div className="s-actions" data-reveal style={{ '--d': 3 }}>
             <Link className="s-btn s-btn--primary" to="/register">Get Started<ArrowRight size={16} aria-hidden="true" /></Link>
@@ -65,17 +65,17 @@ export function Hero() {
 
 /* B — product in action */
 const POINTS = [
-  { icon: ClipboardList, text: 'Answers save as you go. Flag questions and jump between them.' },
-  { icon: TrendingUp, text: 'After submitting, each topic shows a mastery estimate and the evidence behind it.' },
-  { icon: Target, text: 'Fewer than 5 different questions on a topic shows Insufficient evidence, not a guess.' },
+  { icon: ClipboardList, text: 'Your answers save as you go. Flag a question to revisit it, or jump to any question.' },
+  { icon: TrendingUp, text: 'After you submit, see a score for each topic and which answers helped shape it.' },
+  { icon: Target, text: 'If a topic has fewer than 5 different questions, we say “Not enough answers yet” instead of showing a score.' },
 ]
 
 export function ProductInAction() {
   return (
     <section id="product" className="s-section s-section--white" aria-labelledby="product-title">
       <div className="s-wrap">
-        <SectionHead id="product-title" eyebrow="Product in action" title="A quiz on one side. What it means on the other."
-          lead="Students answer in a focused quiz player. When they submit, their topic mastery updates from the answers they gave." />
+        <SectionHead id="product-title" eyebrow="Product in action" title="See what quiz answers tell you about each topic."
+          lead="Students take a quiz. AdaptiveIQ uses their answers to estimate how well they understand each topic and suggest what to practise next." />
         <div className="s-pia">
           <div className="s-pia__main">
             <div data-reveal>
@@ -112,7 +112,7 @@ export function Features() {
   return (
     <section id="features" className="s-section s-section--pale" aria-labelledby="features-title">
       <div className="s-wrap">
-        <SectionHead id="features-title" eyebrow="Features" title="Three parts, built for coursework." />
+        <SectionHead id="features-title" eyebrow="Features" title="Create quizzes, guide practice, and track progress." />
         <div className="s-fgrid">
           <div className="s-fgrid__a" data-reveal>
             <Tilt className="s-fcard s-fcard--gen" max={3}>
@@ -121,7 +121,7 @@ export function Features() {
                 <p className="s-fcard__who"><Presentation size={14} strokeWidth={1.8} aria-hidden="true" />Lecturers and students</p>
               </div>
               <h3>Quiz Generation</h3>
-              <p>Turn topics or learning material into multiple-choice questions. Every question is checked for format and near-duplicates before anyone reviews it.</p>
+              <p>Create multiple-choice questions from a topic or course material. The app checks the format and flags similar questions for a lecturer to review.</p>
               <div className="s-fcard__visual">
                 <div className="s-gen__back">
                   <Preview label="Preview of the Create Quiz form: subject, topic, number of questions and difficulty" path="Lecturer portal  /  Create Quiz">
@@ -142,7 +142,7 @@ export function Features() {
                 <div>
                   <span className="s-ficon s-ficon--teal"><Target size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                   <h3>Adaptive Practice</h3>
-                  <p>Adjust practice difficulty using student performance and available evidence.</p>
+                  <p>Practice adjusts to students’ answers, recommending easier or harder questions for each topic.</p>
                 </div>
                 <div className="s-fcard__visual">
                   <Preview label="Preview of next practice levels per topic with the reason for each" className="mk--flat">
@@ -163,7 +163,7 @@ export function Features() {
                 <span className="s-ficon s-ficon--navy"><ChartColumn size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <div>
                   <h3>Learning Analytics</h3>
-                  <p>Understand topic mastery and identify areas that need revision.</p>
+                  <p>See progress by topic and spot where students may need more practice.</p>
                 </div>
               </div>
             </Tilt>
@@ -178,11 +178,11 @@ export function Features() {
 const SIDES = [
   {
     key: 'lecturer', role: 'For lecturers', icon: Presentation,
-    title: 'Review, approve, then see where the class stands.',
+    title: 'Check each quiz before publishing, then see how the class is doing.',
     items: [
-      [FileCheck, 'Review each generated question with its answer key and automatic checks'],
-      [CircleCheck, 'Publish only after every question is approved'],
-      [ChartColumn, 'Inspect class mastery by student and topic'],
+      [FileCheck, 'Check each question, its correct answer, and the automatic quality checks'],
+      [CircleCheck, 'Publish the quiz after you approve every question'],
+      [ChartColumn, 'See each student’s progress across course topics'],
     ],
     visuals: [
       { label: 'Preview of a question waiting for review, and publishing locked until all questions are approved', path: 'Lecturer portal  /  Quizzes  /  Paging basics', Mock: ApprovalMock },
@@ -191,11 +191,11 @@ const SIDES = [
   },
   {
     key: 'student', role: 'For students', icon: GraduationCap,
-    title: 'Answer, track mastery, and know what to revise.',
+    title: 'Take quizzes, see your topic scores, and know what to practise next.',
     items: [
-      [NotebookPen, 'Answer assigned quizzes or generate practice on any topic'],
-      [TrendingUp, 'Track topic mastery with the evidence behind each estimate'],
-      [CalendarClock, 'Revise missed questions on a spaced schedule'],
+      [NotebookPen, 'Take quizzes from your lecturer or practise any topic'],
+      [TrendingUp, 'See your score for each topic and which answers it is based on'],
+      [CalendarClock, 'Review questions you missed, with reminders to practise them again'],
     ],
     visuals: [
       { label: 'Preview of next practice levels for weak topics', path: 'Student portal  /  Learning Insights', Mock: AdaptiveMock },
@@ -208,8 +208,8 @@ export function Experience() {
   return (
     <section id="experience" className="s-section s-section--dark" aria-labelledby="exp-title">
       <div className="s-wrap">
-        <SectionHead id="exp-title" eyebrow="Lecturers and students" title="Two sides of the same course."
-          lead="Lecturers stay in control of what gets published. Students see what to work on next, with reasons." />
+        <SectionHead id="exp-title" eyebrow="Lecturers and students" title="A clearer view for lecturers and students."
+          lead="Lecturers review quizzes before sharing them. Students see their results and get a clear suggestion for what to practise next." />
         <div className="s-sides">
           {SIDES.map(({ key, role, icon: Icon, title, items, visuals }, i) => (
             <article key={key} className={`s-side s-side--${key}`} data-reveal style={{ '--d': i }} aria-labelledby={`side-${key}`}>
@@ -238,9 +238,9 @@ export function Experience() {
 
 /* E — how it works */
 const STEPS = [
-  { icon: BookOpen, title: 'Select a topic.', text: 'From a course syllabus, or any subject in Practice Lab.' },
-  { icon: ListChecks, title: 'Generate or take a quiz.', text: 'Course quizzes reach students only after the lecturer approves every question.' },
-  { icon: TrendingUp, title: 'Review results and improve.', text: 'See each topic’s mastery, weak areas and the next practice level.' },
+  { icon: BookOpen, title: 'Choose a topic.', text: 'Pick a topic from your course or choose one to practise on your own.' },
+  { icon: ListChecks, title: 'Create or take a quiz.', text: 'Lecturers review course questions before students can take the quiz.' },
+  { icon: TrendingUp, title: 'See results and practise next.', text: 'Check your topic scores and get a suggestion for what to work on next.' },
 ]
 
 export function HowItWorks() {
@@ -269,8 +269,8 @@ export function ClosingCta() {
     <section className="s-final" aria-labelledby="cta-title">
       <div className="s-final__lines" aria-hidden="true" />
       <div className="s-wrap s-final__inner" data-reveal>
-        <h2 id="cta-title">Make every practice session count.</h2>
-        <p>Start building a clearer picture of what you know.</p>
+        <h2 id="cta-title">Know what to practise next.</h2>
+        <p>Take a quiz and see what you understand, one topic at a time.</p>
         <Link className="s-btn s-btn--light" to="/register">Get Started<ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </section>
